@@ -19,6 +19,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,14 +32,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myapplication.ui.theme.viewModule.TodoViewModel
 
 @Composable
 fun TodoSwitchRow(
     title: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    id: String,
     modifier: Modifier = Modifier
 ) {
+    val getTodosViewModel: TodoViewModel = viewModel()
+    LaunchedEffect(Unit){
+        getTodosViewModel.loadTodo()
+    }
+
     Row(
         modifier = modifier
             .width(309.dp)
@@ -70,7 +79,8 @@ fun TodoSwitchRow(
         Spacer(modifier = Modifier.padding(3.dp))
         Switch(
             checked = checked,
-            onCheckedChange = null,
+            onCheckedChange = { isChecked ->
+                getTodosViewModel.updateTodoCompleted(id, isChecked)},
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
                 checkedTrackColor = Color(0xFF27AE60),
@@ -85,5 +95,5 @@ fun TodoSwitchRow(
 @Preview
 @Composable
 private fun TodoSwitchRowPreview(){
-    TodoSwitchRow(title = "Dimka", checked = true, onCheckedChange = {})
+    TodoSwitchRow(title = "Dimka", checked = true, onCheckedChange = {}, id = "test")
 }

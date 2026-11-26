@@ -11,3 +11,9 @@ val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 val Primary = Color(0xFF242424)
 val TextWhite = Color(0xFFFFFFFF)
+
+val PrimaryBlack = Color(0xFF242424)
+
+val TextSecondary = Color(0xFF808080)
+
+val ShadowColor = Color(0x338A959E)

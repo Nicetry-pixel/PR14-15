@@ -19,8 +19,7 @@ class LoginViewModule: ViewModel() {
             try {
 
                 val auth = RetrofitClient.auth.login(loginRequest)
-
-                // val todos = RetrofitClient.todos.getTodos(auth.token)
+                //val todos = RetrofitClient.todos.getTodos(auth.token)
                 val token = auth.token
                 TokenDataStore.saveToken(token)
                 Log.d("TokenManager", "Токен успешно сохранен!")

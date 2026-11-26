@@ -33,25 +33,18 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myapplication.R
 import com.example.myapplication.ui.theme.viewModule.TodoViewModel
 
 @Composable
 fun TodoSwitchRow(
     title: String,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    id: String,
     modifier: Modifier = Modifier
 ) {
-    val getTodosViewModel: TodoViewModel = viewModel()
-    LaunchedEffect(Unit){
-        getTodosViewModel.loadTodo()
-    }
-
     Row(
-        modifier = modifier
-            .width(309.dp)
-            .height(54.dp)
+        modifier = Modifier
+            .fillMaxWidth()
             .shadow(
                 elevation = 8.dp,
                 shape = RoundedCornerShape(4.dp),
@@ -59,11 +52,7 @@ fun TodoSwitchRow(
                 spotColor = Color(0xFF8A959E).copy(alpha = 0.20f)
             )
             .background(color = Color.White, shape = RoundedCornerShape(4.dp))
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null
-            ) { onCheckedChange(!checked) }
-            .padding(start = 14.76.dp, end = 12.dp), // Внутренние отступы
+            .padding(start = 14.76.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -72,28 +61,26 @@ fun TodoSwitchRow(
             color = Color(0xFF242424),
             fontSize = 16.sp,
             lineHeight = 20.sp,
-            letterSpacing = 0.sp,
             fontWeight = FontWeight(600),
-            //fontFamily = FontFamily(Font(R.font.nunito_sans_semibold))
+            fontFamily = FontFamily(Font(R.font.nunito_sans_semibold)),
+            modifier = Modifier.weight(1f)
         )
         Spacer(modifier = Modifier.padding(3.dp))
         Switch(
             checked = checked,
-            onCheckedChange = { isChecked ->
-                getTodosViewModel.updateTodoCompleted(id, isChecked)},
+            onCheckedChange = {  },
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
                 checkedTrackColor = Color(0xFF27AE60),
                 uncheckedThumbColor = Color.White,
-                uncheckedTrackColor = Color(0xFFE0E0E0),
-                uncheckedBorderColor = Color.Transparent
+                uncheckedTrackColor = Color(0xFFE0E0E0)
             )
         )
-        }
+    }
 }
 
 @Preview
 @Composable
 private fun TodoSwitchRowPreview(){
-    TodoSwitchRow(title = "Dimka", checked = true, onCheckedChange = {}, id = "test")
+    TodoSwitchRow(title = "Dimka", checked = true)
 }

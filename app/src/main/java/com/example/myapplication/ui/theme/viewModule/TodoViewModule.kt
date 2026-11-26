@@ -10,11 +10,14 @@ import com.example.myapplication.data.module.LoginQuest
 import com.example.myapplication.data.module.Todo
 import com.example.myapplication.data.service.RetrofitClient
 import com.example.myapplication.data.service.TokenDataStore
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 class TodoViewModel: ViewModel() {
 
-    var todoo by mutableStateOf<List<Todo>>(emptyList())
+    private val _todo = MutableStateFlow<List<Todo>>(listOf())
+    val todos: StateFlow<List<Todo>> = _todo
     fun getTodo() {
         viewModelScope.launch {
             try {
@@ -48,20 +51,11 @@ class TodoViewModel: ViewModel() {
                 val savedToken = TokenDataStore.getToken()
                 if (savedToken != null) {
                     val todos = RetrofitClient.todos.getTodos(savedToken)
-                    todoo = todos.items
+                    _todo.value = todos.items
                 }
             }catch (ex: Exception){
                 Log.e("viewModelScope", "${ex.message}")
             }
         }
     }
-    fun updateTodoCompleted(todoId: String, isCompleted: Boolean) {
-        todoo = todoo.map { todo ->
-            if (todo.id == todoId) {
-                todo.copy(completed = isCompleted)
-            } else {
-                todo
-            }
-        }
-    }
-    }
+}

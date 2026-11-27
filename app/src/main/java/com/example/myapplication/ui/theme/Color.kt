@@ -17,3 +17,5 @@ val PrimaryBlack = Color(0xFF242424)
 val TextSecondary = Color(0xFF808080)
 
 val ShadowColor = Color(0x338A959E)
+
+val Gray4 = Color(0xFF999999)

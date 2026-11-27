@@ -10,11 +10,13 @@ import androidx.compose.ui.tooling.preview.Preview
 @Composable
 fun SwitchTodo(
     checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Switch(
         checked = checked,
-        onCheckedChange = {  },
+        onCheckedChange = onCheckedChange,
+        modifier = modifier,
         colors = SwitchDefaults.colors(
             checkedThumbColor = Color.White,
             checkedTrackColor = Color(0xFF27AE60),
@@ -24,7 +26,7 @@ fun SwitchTodo(
     )
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 private fun SwitchTodoPreview() {
     SwitchTodo(checked = true)

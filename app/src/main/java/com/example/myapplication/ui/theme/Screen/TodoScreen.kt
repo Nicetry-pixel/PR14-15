@@ -1,5 +1,6 @@
 package com.example.myapplication.ui.theme.Screen
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -17,12 +18,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myapplication.data.module.Todo
 import com.example.myapplication.ui.theme.components.TodoSwitchRow
 import com.example.myapplication.ui.theme.viewModule.LoginViewModule
 import com.example.myapplication.ui.theme.viewModule.TodoViewModel
 
 @Composable
-fun TodoScreen(modifier: Modifier = Modifier, getTodosViewModel: TodoViewModel = viewModel())
+fun TodoScreen(modifier: Modifier = Modifier,
+               getTodosViewModel: TodoViewModel = viewModel(),
+               onTodoClick: (Todo) -> Unit = {}
+)
 {
     val todoo by getTodosViewModel.todos.collectAsStateWithLifecycle()
 
@@ -39,7 +44,11 @@ fun TodoScreen(modifier: Modifier = Modifier, getTodosViewModel: TodoViewModel =
             modifier = Modifier.fillMaxWidth()
         ) {
             items(todoo) { item ->
-                TodoSwitchRow( title = item.todo, checked = item.completed)
+                TodoSwitchRow( title = item.todo,
+                    checked = item.completed,
+                    modifier = Modifier.clickable{
+                        onTodoClick(item)
+                    })
             }
         }
     }

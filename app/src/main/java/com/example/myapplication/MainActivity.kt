@@ -12,8 +12,8 @@ import com.example.myapplication.data.module.LoginQuest
 import com.example.myapplication.data.module.UserRecord
 import com.example.myapplication.data.service.TokenDataStore
 import com.example.myapplication.ui.theme.MyApplicationTheme
-import com.example.myapplication.ui.theme.Screen.AppNavigation
 import com.example.myapplication.ui.theme.Screen.Routes
+import com.example.myapplication.ui.theme.Screen.Routes.AppNavigation
 import com.example.myapplication.ui.theme.Screen.TodoScreen
 import com.example.myapplication.ui.theme.viewModule.AuthViewModel
 import com.example.myapplication.ui.theme.viewModule.LoginViewModule

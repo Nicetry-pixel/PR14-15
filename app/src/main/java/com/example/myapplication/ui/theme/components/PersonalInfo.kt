@@ -37,8 +37,8 @@ fun PersonalInfo(
 ) {
     Surface(
         modifier = modifier
-            .width(335.dp)
-            .height(64.dp)
+//            .width(335.dp)
+//            .height(64.dp)
             .shadow(
                 elevation = 12.dp,
                 shape = RoundedCornerShape(4.dp),
@@ -50,7 +50,7 @@ fun PersonalInfo(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.Center
         ) {

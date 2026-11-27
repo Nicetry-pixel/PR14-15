@@ -58,7 +58,7 @@ fun LoginScreen(
     onLoginSuccess: () -> Unit = {},
     loginViewModel: LoginViewModule = viewModel()
 ) {
-    var email by remember { mutableStateOf("bruno203@gmail.com") }
+    var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
     val uiState by loginViewModel.uiState.collectAsStateWithLifecycle()
@@ -85,7 +85,6 @@ fun LoginScreen(
     ) {
         Spacer(modifier = Modifier.height(65.dp))
 
-        // Шапка: линии и логотип
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -123,7 +122,6 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(30.dp))
 
-        // Заголовок "Hello ! WELCOME BACK"
         Text(
             text = buildAnnotatedString {
                 withStyle(
@@ -155,7 +153,6 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(25.dp))
 
-        // Поле Email
         PersonalInfo(
             label = "Email",
             value = email,
@@ -168,7 +165,6 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(30.dp))
 
-        // Поле Password
         ActiveInput(
             label = "Password",
             value = password,
@@ -179,7 +175,6 @@ fun LoginScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
-        // Сообщение об ошибке
         if (uiState is LoginUiState.Error) {
             Spacer(modifier = Modifier.height(12.dp))
             Text(
@@ -192,8 +187,7 @@ fun LoginScreen(
         }
 
         Spacer(modifier = Modifier.height(40.dp))
-
-        // Кнопка Log in или индикатор загрузки
+        
         if (uiState is LoginUiState.Loading) {
             CircularProgressIndicator(color = PrimaryBlack)
         } else {

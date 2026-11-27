@@ -54,16 +54,7 @@ fun TodoSwitchRow(
             modifier = Modifier.weight(1f)
         )
         Spacer(modifier = Modifier.padding(3.dp))
-        Switch(
-            checked = checked,
-            onCheckedChange = {  },
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
-                checkedTrackColor = Color(0xFF27AE60),
-                uncheckedThumbColor = Color.White,
-                uncheckedTrackColor = Color(0xFFE0E0E0)
-            )
-        )
+        SwitchTodo(checked = checked)
     }
 }
 

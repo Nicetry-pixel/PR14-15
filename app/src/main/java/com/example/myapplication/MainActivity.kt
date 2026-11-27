@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.compose.rememberNavController
 import com.example.myapplication.data.module.LoginQuest
 import com.example.myapplication.data.module.UserRecord
 import com.example.myapplication.data.service.TokenDataStore
@@ -51,10 +50,8 @@ class MainActivity : ComponentActivity() {
 //                val loadTodosViewModel: LoginViewModule = viewModel()
 //                LaunchedEffect(Unit) {
 //                    loadTodosViewModel.loginTodo(login)
-                val navController = rememberNavController()
                 AppNavigation(
                     modifier = Modifier.fillMaxSize(),
-                    navController = navController,
                     startDestination = Routes.LOGIN
                 )
                 }

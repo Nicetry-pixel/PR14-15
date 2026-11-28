@@ -46,6 +46,7 @@ fun ProfileScreen(
 ) {
     val context = LocalContext.current
     val user by userViewModel.user.collectAsStateWithLifecycle()
+    val fullName by userViewModel.fullName.collectAsStateWithLifecycle()
     val email by userViewModel.userEmail.collectAsStateWithLifecycle()
     val avatarBitmap by userViewModel.avatarBitmap.collectAsStateWithLifecycle()
     val addressText by userViewModel.locationAddress.collectAsStateWithLifecycle()
@@ -63,24 +64,25 @@ fun ProfileScreen(
             cameraLauncher.launch(null)
         },
         onLocationGranted = {
-            //userViewModel.fetchCurrentLocation(context)
+            userViewModel.fetchCurrentLocation(context)
         }
     )
 
     LaunchedEffect(userId) {
+        userViewModel.loadCurrentUser()
         userViewModel.loadUser(userId)
         if (permissionState.isLocationGranted) {
-           // userViewModel.fetchCurrentLocation(context)
+           userViewModel.fetchCurrentLocation(context)
         } else {
             permissionState.requestLocationPermission()
         }
     }
 
-    val fullName = if (user != null) {
-        "${user!!.firstName} ${user!!.lastName}"
-    } else {
-        "Bruno Pham"
-    }
+//    val fullName = if (user != null) {
+//        "${user!!.firstName} ${user!!.lastName}"
+//    } else {
+//        "Bruno Pham"
+//    }
 
     Column(
         modifier = modifier
@@ -106,7 +108,7 @@ fun ProfileScreen(
                 avatarBitmap = avatarBitmap,
                 onProfileIconClick = {
                     if (permissionState.isCameraGranted) {
-                        cameraLauncher.launch(null) // Передаём null для Void?
+                        cameraLauncher.launch(null)
                     } else {
                         permissionState.requestCameraPermission()
                     }
@@ -117,7 +119,7 @@ fun ProfileScreen(
 
             Column {
                 Text(
-                    text = fullName,
+                    text = fullName.ifEmpty { "Загрузка..." },
                     fontFamily = FontFamily(Font(R.font.nunito_sans_semibold)),
                     fontWeight = FontWeight.Bold,
                     fontSize = 20.sp,
@@ -145,7 +147,7 @@ fun ProfileScreen(
             address = addressText,
             onClick = {
                 if (permissionState.isLocationGranted) {
-                    //userViewModel.fetchCurrentLocation(context)
+                    userViewModel.fetchCurrentLocation(context)
                 } else {
                     permissionState.requestLocationPermission()
                 }

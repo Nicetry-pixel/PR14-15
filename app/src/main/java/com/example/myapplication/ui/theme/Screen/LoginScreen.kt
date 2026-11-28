@@ -49,7 +49,7 @@ import com.example.myapplication.ui.theme.TextSecondary
 import com.example.myapplication.ui.theme.TextWhite
 import com.example.myapplication.ui.theme.components.ActiveInput
 import com.example.myapplication.ui.theme.components.PersonalInfo
-import com.example.myapplication.ui.theme.components.SignInSignUp
+import com.example.myapplication.ui.theme.components.SignInSignUpButton
 import com.example.myapplication.ui.theme.viewModule.LoginUiState
 import com.example.myapplication.ui.theme.viewModule.LoginViewModule
 
@@ -155,7 +155,7 @@ fun LoginScreen(
 
         PersonalInfo(
             label = "Email",
-            value = email,
+            value = "kozlov@example.com",//email,
             onValueChange = {
                 email = it
                 loginViewModel.clearError()
@@ -167,7 +167,7 @@ fun LoginScreen(
 
         ActiveInput(
             label = "Password",
-            value = password,
+            value = "admin123",//password,
             onValueChange = {
                 password = it
                 loginViewModel.clearError()
@@ -191,7 +191,7 @@ fun LoginScreen(
         if (uiState is LoginUiState.Loading) {
             CircularProgressIndicator(color = PrimaryBlack)
         } else {
-            SignInSignUp(
+            SignInSignUpButton(
                 text = "Log in",
                 onClick = {
                     if (email.isBlank() || password.isBlank()) {

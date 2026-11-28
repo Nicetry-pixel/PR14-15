@@ -65,26 +65,26 @@ class TodoViewModel: ViewModel() {
             }
         }
     }
-    fun updateTodo(id: String, newTitle: String, newCompleted: Boolean) {
-        viewModelScope.launch {
-            try {
-                val savedToken = TokenDataStore.getToken()
-                if (savedToken != null) {
-                    val request = UpdateTodoRequest(todo = newTitle, completed = newCompleted )
-                    RetrofitClient.todos.updateTodo(
-                        authHeader = savedToken,
-                        id = id,
-                        request = request
-                    )
-                    loadTodo()
-                    _updateSuccess.value = true
-                }
-            } catch (ex: Exception) {
-                Log.e("TodoViewModel", "Ошибка обновления: ${ex.message}")
-                _errorMessage.value = "Не удалось сохранить изменения"
-            }
-        }
-    }
+//    fun updateTodo(id: String, newTitle: String, newCompleted: Boolean) {
+//        viewModelScope.launch {
+//            try {
+//                val savedToken = TokenDataStore.getToken()
+//                if (savedToken != null) {
+//                    val request = UpdateTodoRequest(todo = newTitle, completed = newCompleted )
+//                    RetrofitClient.todos.updateTodo(
+//                        authHeader = savedToken,
+//                        id = id,
+//                        request = request
+//                    )
+//                    loadTodo()
+//                    _updateSuccess.value = true
+//                }
+//            } catch (ex: Exception) {
+//                Log.e("TodoViewModel", "Ошибка обновления: ${ex.message}")
+//                _errorMessage.value = "Не удалось сохранить изменения"
+//            }
+//        }
+//    }
 
     fun resetUpdateState() {
         _updateSuccess.value = false

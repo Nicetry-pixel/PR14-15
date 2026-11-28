@@ -12,13 +12,10 @@ import androidx.navigation.navArgument
 
 object Routes {
     const val LOGIN = "login"
+    const val PROFILE = "profile"
     const val TODOS = "todos"
-    const val EDIT_TODO = "edit_todo/{id}/{title}/{completed}"
-
-    fun editTodoRoute(id: String, title: String, completed: Boolean): String {
-        val encodedTitle = Uri.encode(title)
-        return "edit_todo/$id/$encodedTitle/$completed"
-    }
+    const val EDIT_TODO = "edit_todo/{id}"
+}
 
     @Composable
     fun AppNavigation(
@@ -34,8 +31,18 @@ object Routes {
             composable(Routes.LOGIN) {
                 LoginScreen(
                     onLoginSuccess = {
-                        navController.navigate(Routes.TODOS) {
+                        navController.navigate(Routes.PROFILE) {
                             popUpTo(Routes.LOGIN) { inclusive = true }
+                        }
+                    }
+                )
+            }
+
+            composable(Routes.PROFILE) {
+                ProfileScreen(
+                    onLogoutClick = {
+                        navController.navigate(Routes.LOGIN) {
+                            popUpTo(Routes.PROFILE) { inclusive = true }
                         }
                     }
                 )
@@ -43,14 +50,12 @@ object Routes {
 
             composable(Routes.TODOS) {
                 TodoScreen(
-                    onTodoClick = { selectedTodo ->
-                        navController.navigate(
-                            Routes.editTodoRoute(
-                                id = selectedTodo.id,
-                                title = selectedTodo.todo,
-                                completed = selectedTodo.completed
-                            )
-                        )
+                    onTodoClick = { todoId ->
+                        if (todoId.isNotBlank()) {
+                            navController.navigate("edit_todo/$todoId") {
+                                launchSingleTop = true
+                            }
+                        }
                     }
                 )
             }
@@ -58,24 +63,17 @@ object Routes {
             composable(
                 route = Routes.EDIT_TODO,
                 arguments = listOf(
-                    navArgument("id") { type = NavType.StringType },
-                    navArgument("title") { type = NavType.StringType },
-                    navArgument("completed") { type = NavType.BoolType }
+                    navArgument("id") { type = NavType.StringType }
                 )
             ) { backStackEntry ->
                 val id = backStackEntry.arguments?.getString("id") ?: ""
-                val title = backStackEntry.arguments?.getString("title") ?: ""
-                val completed = backStackEntry.arguments?.getBoolean("completed") ?: false
 
                 ReviewScreen(
                     todoId = id,
-                    initialTodoText = title,
-                    initialCompleted = completed,
                     onNavigateBack = {
-                        navController.popBackStack()
+                        navController.popBackStack(route = Routes.TODOS, inclusive = false)
                     }
                 )
             }
         }
     }
-}

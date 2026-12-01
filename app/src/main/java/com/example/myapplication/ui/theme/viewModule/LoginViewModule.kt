@@ -40,12 +40,12 @@ sealed class LoginUiState {
     data class Error(val message: String) : LoginUiState()
 }
 
-class LoginViewModule : ViewModel() {
+open class LoginViewModule : ViewModel() {
 
     private val _uiState = MutableStateFlow<LoginUiState>(LoginUiState.Idle)
-    val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
+    open val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 
-    fun loginTodo(loginRequest: LoginQuest) {
+    open fun loginTodo(loginRequest: LoginQuest) {
         viewModelScope.launch {
             _uiState.value = LoginUiState.Loading
             try {

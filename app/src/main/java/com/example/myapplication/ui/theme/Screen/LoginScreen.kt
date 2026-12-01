@@ -155,7 +155,7 @@ fun LoginScreen(
 
         PersonalInfo(
             label = "Email",
-            value = "kozlov@example.com",//email,
+            value = email,//"kozlov@example.com",
             onValueChange = {
                 email = it
                 loginViewModel.clearError()
@@ -167,7 +167,7 @@ fun LoginScreen(
 
         ActiveInput(
             label = "Password",
-            value = "admin123",//password,
+            value = password,//"admin123"
             onValueChange = {
                 password = it
                 loginViewModel.clearError()

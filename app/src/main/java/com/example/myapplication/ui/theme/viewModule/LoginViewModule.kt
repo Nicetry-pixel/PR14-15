@@ -54,6 +54,12 @@ class LoginViewModule : ViewModel() {
                 TokenDataStore.saveToken(token)
                 Log.d("TokenManager", "Токен успешно сохранен!")
 
+                TokenDataStore.saveUserData(
+                    firstName = auth.record.firstName,
+                    lastName = auth.record.lastName,
+                    email = auth.record.email
+                )
+
                 _uiState.value = LoginUiState.Success
             } catch (ex: Exception) {
                 Log.e("LoginViewModule", "${ex.message}")

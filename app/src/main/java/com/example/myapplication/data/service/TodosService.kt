@@ -13,10 +13,16 @@ interface TodosService {
     @GET("todos/records")
     suspend fun getTodos(@Header("Authorization")authHeader: String): TodosResponse
 
+    @GET("todos/records/{id}")
+    suspend fun getTodoById(
+        @Header("Authorization") authHeader: String,
+        @Path("id") id: String
+    ): Todo
+
     @PATCH("todos/records/{id}")
     suspend fun updateTodo(
         @Header("Authorization") authHeader: String,
         @Path("id") id: String,
-        @Body request: UpdateTodoRequest
+        @Body request: Todo
     ): Todo
 }

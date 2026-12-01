@@ -5,18 +5,19 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.location.Geocoder
 import android.util.Log
-import androidx.compose.ui.text.intl.Locale
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.myapplication.data.module.Hair
 import com.example.myapplication.data.module.User
 import com.example.myapplication.data.service.RetrofitClient
+import com.example.myapplication.data.service.TokenDataStore
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class UserViewModel : ViewModel() {
 
@@ -28,6 +29,9 @@ class UserViewModel : ViewModel() {
 
     private val _avatarBitmap = MutableStateFlow<Bitmap?>(null)
     val avatarBitmap: StateFlow<Bitmap?> = _avatarBitmap.asStateFlow()
+
+    private val _fullName = MutableStateFlow("")
+    val fullName: StateFlow<String> = _fullName.asStateFlow()
 
     private val _locationAddress = MutableStateFlow(
         "25 rue Robert Latouche, Nice, 06200, Côte D’azur, France"
@@ -58,8 +62,19 @@ class UserViewModel : ViewModel() {
         }
     }
 
+    fun loadCurrentUser() {
+        viewModelScope.launch {
+            val savedUser = TokenDataStore.getUserData()
+            if (savedUser != null) {
+                val (firstName, lastName, email) = savedUser
+                _fullName.value = "$firstName $lastName".trim()
+                _userEmail.value = email
+            }
+        }
+    }
+
     @SuppressLint("MissingPermission")
-    fun fetchCurrentLocation(context: Context, getDefault: Locale.Companion.() -> java.util.Locale) {
+    fun fetchCurrentLocation(context: Context) {
         val fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
         fusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
             .addOnSuccessListener { location ->

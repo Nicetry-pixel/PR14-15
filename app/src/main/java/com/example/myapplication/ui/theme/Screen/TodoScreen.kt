@@ -24,9 +24,10 @@ import com.example.myapplication.ui.theme.viewModule.LoginViewModule
 import com.example.myapplication.ui.theme.viewModule.TodoViewModel
 
 @Composable
-fun TodoScreen(modifier: Modifier = Modifier,
-               getTodosViewModel: TodoViewModel = viewModel(),
-               onTodoClick: (Todo) -> Unit = {}
+fun TodoScreen(
+    modifier: Modifier = Modifier,
+    getTodosViewModel: TodoViewModel = viewModel(),
+    onTodoClick: (String) -> Unit = {}
 )
 {
     val todoo by getTodosViewModel.todos.collectAsStateWithLifecycle()
@@ -36,7 +37,7 @@ fun TodoScreen(modifier: Modifier = Modifier,
     }
 
     Column(
-        modifier = Modifier.padding(20.dp).fillMaxSize()
+        modifier = modifier.padding(20.dp).fillMaxSize()
     ) {
         Spacer(modifier = Modifier.height(50.dp))
         LazyColumn(
@@ -44,11 +45,13 @@ fun TodoScreen(modifier: Modifier = Modifier,
             modifier = Modifier.fillMaxWidth()
         ) {
             items(todoo) { item ->
-                TodoSwitchRow( title = item.todo,
+                TodoSwitchRow(
+                    title = item.todo,
                     checked = item.completed,
-                    modifier = Modifier.clickable{
-                        onTodoClick(item)
-                    })
+                    modifier = Modifier.clickable {
+                        onTodoClick(item.id)
+                    }
+                )
             }
         }
     }

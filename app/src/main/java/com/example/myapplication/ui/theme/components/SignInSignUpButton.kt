@@ -20,7 +20,7 @@ import com.example.myapplication.ui.theme.PrimaryBlack
 import com.example.myapplication.ui.theme.TextWhite
 
 @Composable
-fun SignInSignUp(
+fun SignInSignUpButton(
     text: String = "Log in",
     onClick: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -49,5 +49,5 @@ fun SignInSignUp(
 @Preview(showBackground = true)
 @Composable
 fun SignInSignUpPreview() {
-    SignInSignUp(text = "Log in")
+    SignInSignUpButton(text = "Log in")
 }
